@@ -32,7 +32,7 @@ var app = express();
 var multer = require("multer");
 
 // node.js 中间件，用于处理 JSON, Raw, Text 和 URL 编码的数据。
-var body-parser = require("body-parser");
+var bodyparser = require("body-parser");
 
 //node.js中间件，用于处理文件
 var fs = require("fs");
@@ -40,6 +40,8 @@ var fs = require("fs");
 //需要使用的json,image,html的存放处;一般文件名设置为public
 app.use(express.static(__dirname + "public"));
 
+//设置编码格式
+app.use(bodyParser.urlencoded({ extended: false }));
 //route;为不同的访问路径，指定不同的处理方法。
 app.get("/",function(req,res){
 res.send("hello world");
